@@ -1,0 +1,60 @@
+processor:
+  feature_extractor:
+    sampling_rate: 16000
+    feature_size: 1
+    padding_value: 0.0
+    do_normalize: true
+    return_attention_mask: true
+  tokenizer:
+    checkpoint: "alifarokh/wav2vec2-xls-r-300m-fa"
+
+base_model:
+  checkpoint: "alifarokh/wav2vec2-xls-r-300m-fa"
+
+  override:
+    attention_dropout: 0.0
+    hidden_dropout: 0.0
+    feat_proj_dropout: 0.0
+    mask_time_prob: 0.05
+    layerdrop: 0.0
+    ctc_loss_reduction: "mean"
+
+dataset:
+  train:
+    jsonl_path: "data/labeled_data_train_metadata.jsonl"
+    does_cache: false
+    cache_path: "cache/labeled_data_train_metadata.arrow"
+
+  val:
+    jsonl_path: "data/labeled_data_val_metadata.jsonl"
+    does_cache: false
+    cache_path: "cache/labeled_data_val_metadata.arrow"
+
+train:
+  freeze_learnable_feature_extractor: true
+
+  training_arguments:
+    num_train_epochs: 1000
+    per_device_train_batch_size: 1
+    per_device_eval_batch_size: 1
+    gradient_accumulation_steps: 64
+
+    warmup_steps: 200
+    learning_rate: 0.0008
+
+    load_best_model_at_end: true
+    save_total_limit: 1
+    metric_for_best_model: "eval_cer"
+    greater_is_better: false
+
+    dataloader_pin_memory: true
+    dataloader_num_workers: 8
+
+    bf16: true
+
+    report_to: "none"
+
+logging_and_saving:
+  ratio_in_each_epoch: 0.25
+  temp_output_dir: "experiments/xls_r_300_fa_fine_tuning/"
+  final_checkpoint_dir: 'experiments/xls_r_300_fa_fine_tuning_v1/'

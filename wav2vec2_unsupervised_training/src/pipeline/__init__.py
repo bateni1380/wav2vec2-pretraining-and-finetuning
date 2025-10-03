@@ -1,0 +1,1 @@
+from .wav2vec_pretraining_pipeline import Wav2Vec2PretrainingPipeline

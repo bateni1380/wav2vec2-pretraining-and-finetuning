@@ -1,0 +1,56 @@
+processor:
+  feature_extractor:
+    checkpoint: "facebook/wav2vec2-large"
+    override:
+      sampling_rate: 16000
+      feature_size: 1
+      padding_value: 0.0
+      do_normalize: true
+      return_attention_mask: true
+
+base_model:
+  checkpoint: "facebook/wav2vec2-large"
+  override:
+    attention_dropout: 0.1
+    hidden_dropout: 0.1
+    feat_proj_dropout: 0.1
+    layerdrop: 0.0
+
+dataset:
+  train:
+    jsonl_path: "data/unlabeled_data_train_metadata.jsonl"
+    num_proc: 1
+    does_cache: false
+    cache_path: "cache/unlabeled_data_train_metadata.arrow"
+
+pre_training:
+  masking:
+    mask_time_prob: 0.065
+    mask_time_length: 10
+    num_negatives: 100
+
+  training_loop:
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 64
+
+    num_train_epochs: 2000
+    warmup_steps: 1000
+    learning_rate: 0.0001
+    weight_decay: 0.0
+    adam_beta1: 0.9
+    adam_beta2: 0.98
+    adam_epsilon: 0.000001
+
+    load_best_model_at_end: true
+    metric_for_best_model: "eval_loss"
+    save_total_limit: 1
+    greater_is_better: false
+
+    report_to: "none"
+    dataloader_num_workers: 2
+    dataloader_pin_memory: true
+
+logging_and_saving:
+  ratio_in_each_epoch: 0.25
+  temp_output_dir: "experiments/wav2vec2_large_pre_training/"
+  final_checkpoint_dir: "experiments/wav2vec2_large_pre_training_v1/"
