@@ -41,6 +41,7 @@ The pipeline is fully config-driven and supports end-to-end automation:
 ## ⚙️ Configuration
 
 All hyperparameters and paths are defined in YAML configs.
+
 ### Example (Pretraining)
 
 ```yaml
@@ -112,6 +113,8 @@ logging_and_saving:
   final_checkpoint_dir: "..."  # directory to save the final/best checkpoint
 ```
 
+---
+
 ## 🏃 Usage
 
 1. **Activate Environment**  
@@ -123,6 +126,7 @@ logging_and_saving:
 3. **Run Training**  
    Change the manifest path (in the `run_*.ipynb` or `run_*.py` file) and run it.
 
+---
 
 ## ⏹️ Stopping and 🔄 Resuming
 
@@ -138,6 +142,7 @@ logging_and_saving:
 - Final/best checkpoint is saved into `{final_checkpoint_dir}/`.
 - Training losses and evaluation metrics are logged into  `{final_checkpoint_dir}/logs.csv` after training.
 
+---
 
 ## 🔑 Key Differences: Pretraining vs Fine-tuning
 
